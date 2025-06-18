@@ -32,5 +32,11 @@ class DatabaseSeeder extends Seeder
         if ($this->command->confirm('Do you want to seed some sample products ?')) {
             $this->call(ShopDatabaseSeeder::class);
         }
+
+        // Buat 5 kategori dummy
+        \App\Models\Category::factory(5)->create();
+
+        // Buat 20 produk dummy
+        \App\Models\Product::factory(20)->create();
     }
 }

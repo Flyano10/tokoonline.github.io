@@ -28,17 +28,35 @@
                   Menu
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                  <li><a class="dropdown-item" href="#">Home</a></li>
-                  <li><a class="dropdown-item" href="#">Best Seller</a></li>
-                  <li><a class="dropdown-item" href="#">New Arrival</a></li>
-                  <li><a class="dropdown-item" href="#">Blog</a></li>
+                  <li><a class="dropdown-item" href="{{ route('home') }}">Beranda</a></li>
+                  <li><a class="dropdown-item" href="{{ route('products.index') }}">Katalog</a></li>
+                  <li><a class="dropdown-item" href="{{ route('orders.index') }}">Riwayat Pesanan</a></li>
+                  <li><a class="dropdown-item" href="{{ route('contact') }}">Hubungi Kami</a></li>
                 </ul>
               </div>
               <li class="nav-item mt-5 mt-lg-0 text-center">
-                <a class="nav-link btn-second me-lg-3" href="#">Login</a>
+                @guest
+                <a class="nav-link btn-second me-lg-3" href="{{ route('login') }}">Login</a>
+                @else
+                <a id="navbarDropdown" class="nav-link btn-second me-lg-3 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                    <i class="bx bx-user me-2"></i> {{ Auth::user()->name }}
+                </a>
+                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{{ route('logout') }}"
+                       onclick="event.preventDefault();
+                                     document.getElementById('logout-form').submit();">
+                        {{ __('Logout') }}
+                    </a>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                        @csrf
+                    </form>
+                </div>
+                @endguest
               </li>
               <li class="nav-item mt-3 mt-lg-0 text-center">
-                <a class="nav-link btn-first" href="#">Register</a>
+                @guest
+                <a class="nav-link btn-first" href="{{ route('register') }}">Register</a>
+                @endguest
               </li>
             </ul>
           </div>
