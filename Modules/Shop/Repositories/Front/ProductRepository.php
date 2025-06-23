@@ -6,6 +6,7 @@ use Modules\Shop\Entities\Category;
 use Modules\Shop\Entities\Product;
 use Modules\Shop\Entities\Tag;
 use Modules\Shop\Repositories\Front\Interfaces\ProductRepositoryInterface;
+use Illuminate\Support\Facades\Auth;
 
 class ProductRepository implements ProductRepositoryInterface {
 
@@ -18,6 +19,13 @@ class ProductRepository implements ProductRepositoryInterface {
         $sort = $options['sort'] ?? null;
 
         $products = Product::with(['categories', 'tags']);
+
+        // Filter berdasarkan status login user
+        if (!Auth::check()) {
+            // Jika belum login, hanya tampilkan product yang public
+            $products = $products->where('is_public', true);
+        }
+        // Jika sudah login, tampilkan semua product
 
         if ($categorySlug) {
             $category = Category::where('slug', $categorySlug)->firstOrFail();
@@ -57,11 +65,25 @@ class ProductRepository implements ProductRepositoryInterface {
 
     public function findBySKU($sku)
     {
-        return Product::where('sku', $sku)->firstOrFail();
+        $product = Product::where('sku', $sku);
+        
+        // Filter berdasarkan status login user
+        if (!Auth::check()) {
+            $product = $product->where('is_public', true);
+        }
+        
+        return $product->firstOrFail();
     }
 
     public function findByID($id)
     {
-        return Product::where('id', $id)->firstOrFail();
+        $product = Product::where('id', $id);
+        
+        // Filter berdasarkan status login user
+        if (!Auth::check()) {
+            $product = $product->where('is_public', true);
+        }
+        
+        return $product->firstOrFail();
     }
 }

@@ -9,7 +9,10 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::all();
-        return view('themes.default.products.index', compact('products'));
+        $products = \Modules\Shop\Entities\Product::paginate(12);
+        $categories = []; // Dummy, bisa diisi kategori asli jika ada
+        $sortingOptions = [];
+        $sortingQuery = null;
+        return view('themes.indotoko.products.index', compact('products', 'categories', 'sortingOptions', 'sortingQuery'));
     }
 } 

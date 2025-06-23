@@ -23,7 +23,7 @@
           <img src="{{ asset('themes/indotoko/assets/img/slide1.jpg') }}" class="d-block w-100" alt="slide 1">
       </div>
       <div class="carousel-item">
-          <img src="{{ asset('themes/indotoko/assets/img/slide2.jpg') }}" class="d-block w-100" alt="slide 2">
+          <img src="{{ asset('themes/indotoko/assets/img/slide2a.jpg') }}" class="d-block w-100" alt="slide 2a">
       </div>
       </div>
       <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">

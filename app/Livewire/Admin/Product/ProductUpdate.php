@@ -15,6 +15,7 @@ class ProductUpdate extends Component
 
     public string $sku, $name, $excerpt, $body, $status;
     public float $price, $sale_price;
+    public bool $is_public;
 
     private $productRepository;
 
@@ -34,6 +35,7 @@ class ProductUpdate extends Component
         $this->price = (float) $this->product->price;
         $this->sale_price = (float) $this->product->sale_price;
         $this->status = $this->product->status;
+        $this->is_public = (bool) $this->product->is_public;
     }
 
     protected function rules()
@@ -64,6 +66,9 @@ class ProductUpdate extends Component
             'status' => [
                 'required',
                 'string',
+            ],
+            'is_public' => [
+                'boolean',
             ],
         ];
     }

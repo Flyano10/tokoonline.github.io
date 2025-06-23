@@ -102,4 +102,21 @@ class OrderController extends Controller
 
         return redirect()->route('orders.index')->with('error', 'Pesanan tidak dapat dibatalkan!');
     }
+
+    /**
+     * Show the success page after order creation.
+     */
+    public function success(Request $request)
+    {
+        $orderNumber = $request->get('orderNumber', 'ORD123456');
+        return view('orders.success', compact('orderNumber'));
+    }
+
+    /**
+     * Show the checkout page for orders.
+     */
+    public function checkout()
+    {
+        return view('orders.checkout');
+    }
 } 

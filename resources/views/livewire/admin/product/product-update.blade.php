@@ -126,6 +126,16 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="mb-3">
+                                <label class="form-check">
+                                    <input wire:model="is_public" type="checkbox" class="form-check-input">
+                                    <span class="form-check-label">Tampilkan untuk user yang belum login (Public)</span>
+                                </label>
+                                <small class="form-hint">Jika dicentang, product akan terlihat oleh semua pengunjung. Jika tidak dicentang, hanya user yang login yang dapat melihat product ini.</small>
+                                @error('is_public')
+                                <span class="text-danger">{{$message}}</span>
+                                @enderror
+                            </div>
                         </div>
                     </div>
                     <div class="card mb-3">

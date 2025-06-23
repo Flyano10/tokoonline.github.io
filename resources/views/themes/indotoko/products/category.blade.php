@@ -6,7 +6,8 @@
         <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Products</li>
+                <li class="breadcrumb-item"><a href="{{ route('products.index') }}">Products</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ $category->name }}</li>
             </ol>
         </nav>
     </div>
@@ -20,7 +21,19 @@
             <section class="col-lg-9 col-md-12 products">
                 <div class="card mb-4 bg-light border-0 section-header">
                     <div class="card-body p-5">
-                        <h2 class="mb-0">Category: {{ $category->name }}</h2>
+                        <h2 class="mb-0">{{ $category->name }}</h2>
+                        @if(isset($isLoggedIn) && !$isLoggedIn)
+                            <div class="alert alert-info mt-3">
+                                <i class="bx bx-info-circle"></i>
+                                <strong>Info:</strong> Anda melihat produk kategori "{{ $category->name }}" yang tersedia untuk umum. 
+                                <a href="{{ route('login') }}" class="alert-link">Login</a> untuk melihat semua produk.
+                            </div>
+                        @elseif(isset($isLoggedIn) && $isLoggedIn)
+                            <div class="alert alert-success mt-3">
+                                <i class="bx bx-check-circle"></i>
+                                <strong>Selamat datang!</strong> Anda dapat melihat semua produk kategori "{{ $category->name }}".
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <div class="row">

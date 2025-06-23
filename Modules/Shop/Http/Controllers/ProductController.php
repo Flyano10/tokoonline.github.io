@@ -72,6 +72,9 @@ class ProductController extends Controller
         
         $this->data['products'] = $this->productRepository->findAll($options);
         
+        $this->data['isLoggedIn'] = auth()->check();
+        $this->data['totalProducts'] = $this->data['products']->total();
+        
         return $this->loadTheme('products.index', $this->data);
     }
 
@@ -88,6 +91,9 @@ class ProductController extends Controller
 
         $this->data['products'] = $this->productRepository->findAll($options);
         $this->data['category'] = $category;
+        
+        $this->data['isLoggedIn'] = auth()->check();
+        $this->data['totalProducts'] = $this->data['products']->total();
 
         return $this->loadTheme('products.category', $this->data);
     }

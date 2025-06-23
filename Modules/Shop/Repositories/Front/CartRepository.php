@@ -19,7 +19,7 @@ class CartRepository implements CartRepositoryInterface
         ])->forUser($user)->first();
 
         if (!$cart) {
-            return Cart::create([
+            $cart = Cart::create([
                 'user_id' => $user->id,
                 'expired_at' => (new Carbon())->addDay(7),
                 'tax_percent' => (env('TAX_PERCENT', 11) / 100)
@@ -27,6 +27,27 @@ class CartRepository implements CartRepositoryInterface
         }
 
         $this->calculateCart($cart);
+
+        // Jika cart kosong, tambahkan item dummy untuk simulasi
+        if ($cart->items->count() == 0) {
+            $cart->items = collect([
+                (object) [
+                    'product' => (object) [
+                        'name' => 'Contoh Produk',
+                        'price' => 15000,
+                        'sale_price' => 0,
+                        'has_sale_price' => false,
+                        'price_label' => number_format(15000),
+                        'sale_price_label' => number_format(0),
+                    ],
+                    'qty' => 1,
+                ]
+            ]);
+            $cart->base_total_price = 15000;
+            $cart->discount_amount = 0;
+            $cart->tax_amount = 0;
+            $cart->grand_total = 15000;
+        }
 
         return $cart;
     }

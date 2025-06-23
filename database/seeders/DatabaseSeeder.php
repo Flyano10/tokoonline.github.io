@@ -38,5 +38,8 @@ class DatabaseSeeder extends Seeder
 
         // Buat 20 produk dummy
         \App\Models\Product::factory(20)->create();
+        
+        // Set visibility product
+        $this->call(ProductVisibilitySeeder::class);
     }
 }

@@ -9,6 +9,9 @@
                     <h4 class="mb-0">Buat Pesanan Baru</h4>
                 </div>
                 <div class="card-body">
+                    <div class="alert alert-info">
+                        Setiap kali Anda submit form ini, produk dan jumlah yang dipilih akan otomatis masuk ke keranjang (cart) backend. Ringkasan pesanan akan selalu sesuai dengan pilihan Anda.
+                    </div>
                     @if($errors->any())
                         <div class="alert alert-danger">
                             <ul class="mb-0">
@@ -144,45 +147,45 @@
 
 @push('scripts')
 <script>
-// Data produk
-const products = {
-    1: { name: 'Produk 1', price: 100000 },
-    2: { name: 'Produk 2', price: 150000 },
-    3: { name: 'Produk 3', price: 200000 }
-};
+document.addEventListener('DOMContentLoaded', function() {
+    // Data produk
+    const products = {
+        1: { name: 'Produk 1', price: 100000 },
+        2: { name: 'Produk 2', price: 150000 },
+        3: { name: 'Produk 3', price: 200000 }
+    };
 
-// Fungsi untuk menghitung total
-function calculateTotal() {
-    const productId = document.getElementById('product_id').value;
-    const quantity = parseInt(document.getElementById('quantity').value) || 0;
-    const product = products[productId];
-    
-    if (product) {
-        const subtotal = product.price * quantity;
-        const shippingCost = 15000;
-        const tax = subtotal * 0.11;
-        const total = subtotal + shippingCost + tax;
-        
-        document.getElementById('product-price').textContent = `IDR ${subtotal.toLocaleString('id-ID')}`;
-        document.getElementById('quantity-display').textContent = quantity;
-        document.getElementById('subtotal').textContent = `IDR ${subtotal.toLocaleString('id-ID')}`;
-        document.getElementById('shipping-cost').textContent = `IDR ${shippingCost.toLocaleString('id-ID')}`;
-        document.getElementById('tax').textContent = `IDR ${tax.toLocaleString('id-ID')}`;
-        document.getElementById('total').textContent = `IDR ${total.toLocaleString('id-ID')}`;
-    } else {
-        document.getElementById('product-price').textContent = 'IDR 0';
-        document.getElementById('quantity-display').textContent = '0';
-        document.getElementById('subtotal').textContent = 'IDR 0';
-        document.getElementById('tax').textContent = 'IDR 0';
-        document.getElementById('total').textContent = 'IDR 0';
+    function calculateTotal() {
+        const productId = document.getElementById('product_id').value;
+        const quantity = parseInt(document.getElementById('quantity').value) || 0;
+        const product = products[productId];
+
+        if (product) {
+            const subtotal = product.price * quantity;
+            const shippingCost = 15000;
+            const tax = subtotal * 0.11;
+            const total = subtotal + shippingCost + tax;
+
+            document.getElementById('product-price').textContent = `IDR ${product.price.toLocaleString('id-ID')}`;
+            document.getElementById('quantity-display').textContent = quantity;
+            document.getElementById('subtotal').textContent = `IDR ${subtotal.toLocaleString('id-ID')}`;
+            document.getElementById('shipping-cost').textContent = `IDR ${shippingCost.toLocaleString('id-ID')}`;
+            document.getElementById('tax').textContent = `IDR ${tax.toLocaleString('id-ID')}`;
+            document.getElementById('total').textContent = `IDR ${total.toLocaleString('id-ID')}`;
+        } else {
+            document.getElementById('product-price').textContent = 'IDR 0';
+            document.getElementById('quantity-display').textContent = '0';
+            document.getElementById('subtotal').textContent = 'IDR 0';
+            document.getElementById('tax').textContent = 'IDR 0';
+            document.getElementById('total').textContent = 'IDR 0';
+        }
     }
-}
 
-// Event listeners
-document.getElementById('product_id').addEventListener('change', calculateTotal);
-document.getElementById('quantity').addEventListener('input', calculateTotal);
+    document.getElementById('product_id').addEventListener('change', calculateTotal);
+    document.getElementById('quantity').addEventListener('input', calculateTotal);
 
-// Inisialisasi perhitungan
-calculateTotal();
+    // Jalankan otomatis saat halaman siap
+    calculateTotal();
+});
 </script>
 @endpush 

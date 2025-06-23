@@ -72,6 +72,7 @@
                                         <th>Price</th>
                                         <th>Status</th>
                                         <th>Stock</th>
+                                        <th>Visibility</th>
                                         <th></th>
                                     </tr>
                                 </thead>
@@ -96,6 +97,13 @@
                                         <td>
                                             {{ $product->stock_status }}
                                         </td>
+                                        <td>
+                                            @if($product->is_public)
+                                                <span class="badge bg-success">Public</span>
+                                            @else
+                                                <span class="badge bg-warning">Private</span>
+                                            @endif
+                                        </td>
                                         <td class="text-end">
                                             <a class="btn btn-outline-primary btn-sm btn-pill w-20" href="{{ route('admin.products.update', [$product->id]) }}"> Edit </a>
                                             <a wire:click="delete('{{ $product->id }}')" wire:confirm="Are you sure want to delete this?" class="btn btn-outline-danger btn-sm btn-pill w-20" href="#"><span class="danger"> Delete </span></a>
@@ -103,7 +111,7 @@
                                     </tr>
                                     @empty
                                     <tr>
-                                        <td colspan="3">
+                                        <td colspan="8">
                                             Product is empty.
                                         </td>
                                     </tr>

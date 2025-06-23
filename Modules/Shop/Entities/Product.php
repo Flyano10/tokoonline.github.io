@@ -22,6 +22,7 @@ class Product extends Model
         'featured_image',
         'sale_price',
 		'status',
+		'is_public',
 		'stock_status',
 		'manage_stock',
 		'publish_date',

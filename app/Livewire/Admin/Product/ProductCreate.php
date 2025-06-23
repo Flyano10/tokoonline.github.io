@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class ProductCreate extends Component
 {
-    public $sku, $name, $type;
+    public $sku, $name, $type, $is_public = true;
 
     protected function rules()
     {
@@ -26,6 +26,9 @@ class ProductCreate extends Component
             'type' => [
                 'required',
                 'string',
+            ],
+            'is_public' => [
+                'boolean',
             ]
         ];
     }
